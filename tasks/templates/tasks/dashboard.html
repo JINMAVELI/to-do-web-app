@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | My To-Do App{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">TaskFlow</h2>
+
+        <nav>
+            <a href="#" class="nav-link active">Dashboard</a>
+            <a href="#" class="nav-link">My Tasks</a>
+            <a href="#" class="nav-link">Completed</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link">Settings</a>
+            <a href="#" class="nav-link">Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main dashboard content -->
+    <section class="dashboard-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Stay organized and get things done.</p>
+            </div>
+
+            <div class="user-profile">
+                <span>Welcome!</span>
+            </div>
+        </header>
+
+        <!-- Summary cards -->
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p>0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p>0</p>
+            </div>
+
+        </div>
+
+        <!-- Task section -->
+        <section class="tasks-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage your daily activities.</p>
+                </div>
+
+                <button class="btn" type="button">
+                    + Add Task
+                </button>
+            </div>
+
+            <div class="empty-state">
+                <h3>No tasks yet!</h3>
+                <p>
+                    You haven't added any tasks.
+                    Start by creating your first task.
+                </p>
+                <button class="btn" type="button">
+                    Create Your First Task
+                </button>
+            </div>
+
+        </section>
+
+    </section>
+
+</div>
+
+{% endblock %}

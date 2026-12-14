@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Lists | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 class="logo">TaskFlow</h2>
+
+        <nav>
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link active">My Lists</a>
+            <a href="#" class="nav-link">Completed</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link">Settings</a>
+            <a href="#" class="nav-link">Logout</a>
+        </div>
+    </aside>
+
+    <section class="dashboard-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Task Lists</h1>
+                <p>Organize your activities into different lists.</p>
+            </div>
+        </header>
+
+        <!-- Create a new list -->
+        <section class="tasks-section">
+
+            <h2>Create a New List</h2>
+            <p class="list-description">
+                Give your task list a name to get started.
+            </p>
+
+            <form method="POST" class="create-list-form">
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="list_name"
+                    placeholder="e.g. University Work"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="create"
+                    class="btn"
+                >
+                    + Create List
+                </button>
+            </form>
+
+        </section>
+
+        <!-- Existing lists -->
+        <section class="lists-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Your Lists</h2>
+                    <p>All your personal task lists.</p>
+                </div>
+            </div>
+
+            {% for task_list in task_lists %}
+
+                <div class="list-card">
+
+                    <div class="list-card-info">
+                        <h3>{{ task_list.name }}</h3>
+                        <p>Manage the tasks in this list.</p>
+                    </div>
+
+                    <div class="list-actions">
+
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="list_id"
+                                   value="{{ task_list.id }}">
+                            <input type="text" name="new_name"
+                                   placeholder="New list name" required>
+
+                            <button type="submit" name="action"
+                                    value="rename" class="btn">
+                                Rename
+                            </button>
+                        </form>
+
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="list_id"
+                                   value="{{ task_list.id }}">
+
+                            <button type="submit" name="action"
+                                    value="delete" class="delete-btn">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <h3>No lists created yet!</h3>
+                    <p>Create your first list to organize your tasks.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </section>
+
+</div>
+
+{% endblock %}
