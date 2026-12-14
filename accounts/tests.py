@@ -1,5 +1,9 @@
 from django.test import TestCase
 from django.contrib.auth.models import User
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
+from django.test import override_settings
 
 from .forms import RegistrationForm
 
@@ -89,3 +93,60 @@ class AuthenticationViewTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertNotIn("_auth_user_id", self.client.session)
         self.assertEqual(response.url, "/accounts/login/")
+
+    def test_login_rejects_wrong_password(self):
+        form = AuthenticationForm(data={
+            "username": "loginuser",
+            "password": "WrongPassword123",
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertTrue(form.non_field_errors())
+
+    def test_login_rejects_unknown_username(self):
+        form = AuthenticationForm(data={
+            "username": "unknownuser",
+            "password": "SecurePass82xQ",
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertTrue(form.non_field_errors())
+
+
+@login_required
+def protected_test_view(request):
+    return HttpResponse("Protected content")
+
+
+@override_settings(
+    ROOT_URLCONF=__name__,
+)
+class ProtectedPageTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="protecteduser",
+            password="SecurePass!82xQ",
+        )
+
+    def test_logged_out_user_is_redirected_to_login(self):
+        response = self.client.get("/protected-test/")
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response.url)
+        self.assertIn("next=/protected-test/", response.url)
+
+    def test_logged_in_user_can_access_protected_page(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get("/protected-test/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b"Protected content")
+
+
+from django.urls import path
+
+urlpatterns = [
+    path("protected-test/", protected_test_view),
+]
