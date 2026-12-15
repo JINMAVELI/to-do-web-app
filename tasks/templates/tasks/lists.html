@@ -11,9 +11,9 @@
         <h2 class="logo">TaskFlow</h2>
 
         <nav>
-            <a href="#" class="nav-link">Dashboard</a>
-            <a href="#" class="nav-link active">My Lists</a>
-            <a href="#" class="nav-link">Completed</a>
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'task_detail' %}" class="nav-link">My Tasks</a>
+            <a href="{% url 'lists' %}" class="nav-link active">My Lists</a>
         </nav>
 
         <div class="sidebar-bottom">
