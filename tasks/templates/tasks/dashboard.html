@@ -12,10 +12,11 @@
         <h2 class="logo">TaskFlow</h2>
 
         <nav>
-            <a href="#" class="nav-link active">Dashboard</a>
-            <a href="#" class="nav-link">My Tasks</a>
-            <a href="#" class="nav-link">Completed</a>
+            <a href="{% url 'dashboard' %}" class="nav-link active">Dashboard</a>
+            <a href="{% url 'task_detail' %}" class="nav-link">My Tasks</a>
+            <a href="{% url 'task_detail' %}" class="nav-link">Completed</a>
         </nav>
+
 
         <div class="sidebar-bottom">
             <a href="#" class="nav-link">Settings</a>
