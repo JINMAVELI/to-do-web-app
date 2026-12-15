@@ -1,0 +1,142 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Tasks | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    
+<aside class="sidebar">
+    <h2 class="logo">TaskFlow</h2>
+
+    <nav>
+        <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+        <a href="{% url 'task_detail' %}" class="nav-link active">My Tasks</a>
+        <a href="{% url 'lists' %}" class="nav-link">My Lists</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="#" class="nav-link">Settings</a>
+        <a href="#" class="nav-link">Logout</a>
+    </div>
+</aside>
+
+    <!-- Main Content -->
+    <section class="dashboard-content">
+
+        <div class="dashboard-header">
+            <div>
+                <h1>{{ task_list.name }}</h1>
+                <p>Manage the tasks in this list.</p>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <section class="tasks-section">
+            <div class="section-heading">
+                <h2>Add a New Task</h2>
+            </div>
+
+            <form method="POST" class="create-list-form">
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="What do you need to do?"
+                    required
+                >
+
+                <textarea
+                    name="description"
+                    placeholder="Add a description (optional)"
+                ></textarea>
+
+                <button type="submit" name="action" value="add" class="btn">
+                    Add Task
+                </button>
+            </form>
+        </section>
+
+        <!-- Task List -->
+        <section class="tasks-section">
+
+            <div class="section-heading">
+                <h2>Tasks</h2>
+                <span>{{ tasks|length }} tasks</span>
+            </div>
+
+            {% if tasks %}
+                <div class="task-items">
+
+                    {% for task in tasks %}
+                        <div class="list-card">
+
+                            <div class="list-card-info">
+                                <h3>{{ task.title }}</h3>
+
+                                {% if task.description %}
+                                    <p>{{ task.description }}</p>
+                                {% endif %}
+
+                                <span class="task-status {% if task.completed %}completed{% else %}pending{% endif %}">
+                                    {% if task.completed %}Completed{% else %}Pending{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="list-actions">
+
+                                <!-- Complete or Reopen -->
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="task_id" value="{{ task.id }}">
+
+                                    {% if task.completed %}
+                                        <button type="submit" name="action" value="reopen" class="btn">
+                                            Reopen
+                                        </button>
+                                    {% else %}
+                                        <button type="submit" name="action" value="complete" class="btn">
+                                            Complete
+                                        </button>
+                                    {% endif %}
+                                </form>
+
+                                <!-- Delete Task -->
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="task_id" value="{{ task.id }}">
+
+                                    <button
+                                        type="submit"
+                                        name="action"
+                                        value="delete"
+                                        class="delete-btn"
+                                        onclick="return confirm('Are you sure you want to delete this task?');"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+                <div class="empty-state">
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task using the form above.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+    </section>
+</div>
+
+{% endblock %}
