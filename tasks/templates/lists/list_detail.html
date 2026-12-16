@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}{{ list.title }} | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2 class="logo">TaskFlow</h2>
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'list_list' %}" class="nav-link active">My Lists</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-link">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <section class="dashboard-content">
+        <header class="dashboard-header">
+            <div>
+                <h1>{{ list.title }}</h1>
+                <p>{{ list.description }}</p>
+            </div>
+            <a href="{% url 'list_list' %}" class="btn">Back to Lists</a>
+        </header>
+
+        <section class="tasks-section">
+            <h2>Add a New Task</h2>
+            <form method="post" action="{% url 'task_create' list.pk %}" class="create-list-form">
+                {% csrf_token %}
+                <input type="text" name="title" placeholder="Task title" required>
+                <textarea name="description" placeholder="Description (optional)"></textarea>
+
+                <label for="priority">Priority</label>
+                <select name="priority" id="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <label for="due_date">Due date</label>
+                <input type="date" name="due_date" id="due_date">
+
+                <button type="submit" class="btn">+ Add Task</button>
+            </form>
+        </section>
+
+        <section class="tasks-section">
+            <div class="section-heading">
+                <h2>Tasks</h2>
+                <span>{{ tasks|length }} tasks</span>
+            </div>
+
+            {% for task in tasks %}
+                <div class="list-card">
+                    <div class="list-card-info">
+                        <h3>{{ task.title }}</h3>
+                        <p>{{ task.description }}</p>
+                        <p>Status: {{ task.get_status_display }}</p>
+                        <p>Priority: {{ task.get_priority_display }}</p>
+                        {% if task.due_date %}
+                            <p>Due: {{ task.due_date }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="list-actions">
+                        <form method="post" action="{% url 'task_toggle_complete' task.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn">
+                                {% if task.status == "done" %}Reopen{% else %}Complete{% endif %}
+                            </button>
+                        </form>
+
+                        <a href="{% url 'task_update' task.pk %}" class="btn">Edit</a>
+
+                        <form method="post" action="{% url 'task_delete' task.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="delete-btn"
+                                onclick="return confirm('Delete this task?');">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No tasks yet!</h3>
+                    <p>Add your first task using the form above.</p>
+                </div>
+            {% endfor %}
+        </section>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 class="logo">TaskFlow</h2>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link active">Dashboard</a>
+            <a href="{% url 'list_list' %}" class="nav-link">My Lists</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-link">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <section class="dashboard-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Stay organized and get things done.</p>
+            </div>
+
+            <div class="user-profile">
+                <span>Welcome, {{ request.user.username }}!</span>
+            </div>
+        </header>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p>{{ total_tasks }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>{{ completed_tasks }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p>{{ pending_tasks }}</p>
+            </div>
+
+        </div>
+
+        <section class="tasks-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage your daily activities.</p>
+                </div>
+
+                <a href="{% url 'list_list' %}" class="btn">
+                    + View My Lists
+                </a>
+            </div>
+
+            <div class="empty-state">
+                <h3>Manage Your Tasks</h3>
+                <p>
+                    Create a list first, then add tasks to that list.
+                </p>
+                <a href="{% url 'list_create' %}" class="btn">
+                    Create Your First List
+                </a>
+            </div>
+
+        </section>
+
+    </section>
+
+</div>
+{% endblock %}

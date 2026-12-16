@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}My Lists | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2 class="logo">TaskFlow</h2>
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'list_list' %}" class="nav-link active">My Lists</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-link">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <section class="dashboard-content">
+        <header class="dashboard-header">
+            <div>
+                <h1>My Task Lists</h1>
+                <p>Organize your activities into different lists.</p>
+            </div>
+            <a href="{% url 'list_create' %}" class="btn">+ Create List</a>
+        </header>
+
+        <section class="lists-section">
+            {% for task_list in lists %}
+                <div class="list-card">
+                    <div class="list-card-info">
+                        <h3>{{ task_list.title }}</h3>
+                        <p>{{ task_list.description }}</p>
+                        <p>{{ task_list.tasks.count }} tasks</p>
+                    </div>
+                    <div class="list-actions">
+                        <a href="{% url 'list_detail' task_list.pk %}" class="btn">Open</a>
+                        <a href="{% url 'list_update' task_list.pk %}" class="btn">Edit</a>
+                        <form method="post" action="{% url 'list_delete' task_list.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="delete-btn"
+                                onclick="return confirm('Delete this list and its tasks?');">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No lists created yet!</h3>
+                    <p>Create your first list to organize your tasks.</p>
+                    <a href="{% url 'list_create' %}" class="btn">Create Your First List</a>
+                </div>
+            {% endfor %}
+        </section>
+    </section>
+</div>
+{% endblock %}

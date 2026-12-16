@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Manage List | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2 class="logo">TaskFlow</h2>
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'list_list' %}" class="nav-link active">My Lists</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-link">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <section class="dashboard-content">
+        <header class="dashboard-header">
+            <div>
+                <h1>{% if list %}Edit List{% else %}Create a New List{% endif %}</h1>
+                <p>Organize your tasks into personal lists.</p>
+            </div>
+        </header>
+
+        <section class="tasks-section">
+            <form method="post" class="create-list-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit" class="btn">
+                    {% if list %}Save Changes{% else %}Create List{% endif %}
+                </button>
+
+                <a href="{% url 'list_list' %}" class="btn">Cancel</a>
+            </form>
+        </section>
+    </section>
+</div>
+{% endblock %}
