@@ -693,3 +693,20 @@ main {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* Forgot password link */
+.forgot-password {
+    text-align: right;
+    margin: -8px 0 14px;
+    font-size: 13px;
+}
+
+.forgot-password a {
+    color: #5b5bd6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
