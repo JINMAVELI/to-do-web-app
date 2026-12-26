@@ -10,7 +10,7 @@ TaskFlow uses Django for its backend, PostgreSQL for persistent data storage, an
 
 ## Live Application
 
-**Production URL:** https://to-do-web-app-7iqe.onrender.com
+**Production URL:**  https://tinyurl.com/teamjinmaveli-to-do-app
 
 The application is hosted on Render and uses a PostgreSQL database hosted on Neon.
 
@@ -384,14 +384,14 @@ Developed as part of the African Technology Forum (ATF) Team Warmup Challenge.
 - Managed production configuration and deployment on Render.
 - Coordinated technical integration and deployment activities.
 
-**2. Viona — Frontend Developer / UI and UX**
+**2. O. Viona — Frontend Developer / UI and UX**
 
 - Worked on frontend interface development.
 - Developed and improved authentication interfaces.
 - Worked on dashboard and task-management interfaces.
 - Contributed to forms, user feedback, and responsive design improvements.
 
-**3. Mary — Database and Application Logic Developer**
+**3. J. Mary — Database and Application Logic Developer**
 
 - Worked on database models and migrations.
 - Implemented task list management functionality.
@@ -401,7 +401,7 @@ Developed as part of the African Technology Forum (ATF) Team Warmup Challenge.
 
 ### Other Team Members
 
-**4. Elizabeth**
+**4. N. Elizabeth**
 
 **5. A. Jubril**
 
